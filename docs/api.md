@@ -212,9 +212,12 @@ Odgovor:
 {
   "poMjesecima": [ { "mjesec": "2026-09", "broj": 34 }, { "mjesec": "2026-10", "broj": 51 } ],
   "ukupno": 85,
-  "postotakRijesenih": 62
+  "postotakRijesenih": 62,
+  "poKvartovima": [ { "kvart": "Trešnjevka", "broj": 20, "nerijesene": 9 } ]
 }
 ```
+
+`od` i `do` su datumi u obliku `2026-10-01`, oba su uključena i neobavezna (bez `od` kreće od prve prijave, bez `do` ide do danas). Odbačene prijave se ne broje. Riješene su `OCISCENO` i `SLUZBENA_SANACIJA`. Mjeseci bez prijava unutar raspona podataka vraćaju se s `"broj": 0`. `poKvartovima` sadrži najviše 10 kvartova, prvo onaj s najviše neriješenih prijava. Ako nema prijava, `ukupno` je 0, a popisi su prazni. Ako je `od` nakon `do`, vraća se 400.
 
 ## Što ne ide preko našeg backenda
 
